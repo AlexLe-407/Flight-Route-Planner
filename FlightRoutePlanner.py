@@ -32,8 +32,10 @@ for airport in flights:
 
 '''Displays the visual representation of the flight graph'''
 def display_visual_flight_paths(flight_graph):
-    node_positions = nx.spring_layout(flight_graph)
+    node_positions = nx.spring_layout(flight_graph, k = 2, iterations = 50)
     nx.draw(flight_graph, pos = node_positions, edge_color = "blue", width = 1, with_labels = True, arrows = True)
+    edge_labels = nx.get_edge_attributes(flight_graph, 'weight')
+    nx.draw_networkx_edge_labels(flight_graph, node_positions, edge_labels)
     plt.show()
 
 '''Displays all the available flights from each airport and the distance to travel'''
@@ -67,7 +69,7 @@ def dijkstra(start, end):
         current_node = None
         smallest_distance = float('inf')
 
-        #goes through all airports to find the closest unvisited airport
+        #goes through all airports to find the closest unvisited airport with the smallest distance
         for node in flights:
             if node not in visited and distances[node] < smallest_distance:
                 smallest_distance = distances[node]
@@ -81,7 +83,7 @@ def dijkstra(start, end):
 
         visited.add(current_node)
 
-        #Finds all the outgoing flights from the current airport
+        #Finds all the outgoing flights from the current airport and updates values accordingly
         for neighbor, distance in flights[current_node].items():
             if neighbor not in visited:
                 new_distance = distances[current_node] + distance
@@ -203,6 +205,10 @@ def main():
 
 
 main()
+
+
+
+
 
 
 
