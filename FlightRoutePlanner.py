@@ -179,13 +179,14 @@ def main():
         if (choice == 1):
             display_visual_flight_paths(flight_graph)
             print("")
+    
         elif (choice == 2):
             display_flight_paths(flights)
             print("")
 
         elif (choice == 3):
-            starting_choice = input("Enter the outgoing airport: ")
-            destination_choice = input("Enter the destination airport: ")
+            starting_choice = input("Enter the outgoing airport: ").strip().upper()
+            destination_choice = input("Enter the destination airport: ").strip().upper()
             dijkstra(starting_choice, destination_choice)
             print("")
 
@@ -194,7 +195,7 @@ def main():
             print("")
 
         elif (choice == 5):
-            unreachable_choice = input("Enter the airport code to find unreachable airports: ")
+            unreachable_choice = input("Enter the airport code to find unreachable airports: ").strip().upper()
             find_unreachable(flight_graph, unreachable_choice)
             print("")
 
